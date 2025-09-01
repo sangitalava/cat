@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Cat</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f9a8d4, #a5f3fc);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #cat {
+      position: absolute;
+      font-size: 5rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    #cat:active {
+      transform: scale(1.2);
+    }
+
+    #msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <div id="cat">🐱</div>
+  <div id="msg">Try to catch me!</div>
+
+  <script>
+    const cat = document.getElementById('cat');
+    const msg = document.getElementById('msg');
+
+    function moveCat() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      cat.style.left = `${x}px`;
+      cat.style.top = `${y}px`;
+    }
+
+    // Move when mouse gets close
+    cat.addEventListener('mouseover', moveCat);
+
+    // When clicked, "you caught the cat"
+    cat.addEventListener('click', () => {
+      msg.innerText = "😺 You caught me!";
+      cat.removeEventListener('mouseover', moveCat);
+    });
+
+    // Start position
+    moveCat();
+  </script>
+</body>
+</html>
